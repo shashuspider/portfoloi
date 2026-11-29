@@ -237,7 +237,7 @@ h2 em {
   width: 90%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center center;
   clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 0 20%);
 }
 
@@ -528,7 +528,7 @@ h2 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center center;
 }
 
 .portrait-small {
@@ -637,26 +637,12 @@ h2 em {
 .skill-detail > div:first-child {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   font-size: 15px;
 }
 
 .skill-detail > div:first-child span {
   color: var(--muted);
-}
-
-.skill-track {
-  height: 5px;
-  border-radius: 999px;
-  background: #e7e5df;
-  overflow: hidden;
-}
-
-.skill-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--purple);
 }
 
 .toolbox {

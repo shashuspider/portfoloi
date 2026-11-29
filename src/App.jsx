@@ -1,36 +1,45 @@
 import { useState } from 'react'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
 import './App.css'
+import profilePhoto from './assets/profile.jpeg'
+import rcCarPhoto from './assets/rc-car.jpg'
+import wateringPhoto from './assets/plant-watering.webp'
+import hackathonPhoto from './assets/smart-india-hackathon.jpg'
 
 const projects = [
   {
-    title: 'Finance Dashboard',
-    category: 'Web Application',
-    description: 'A modern analytics dashboard for tracking spending, revenue, and investment performance.',
-    tags: ['React', 'Chart.js', 'MongoDB'],
+    title: 'RC Car with ESP Board',
+    category: 'Robotics',
+    description: 'A remotely controlled car project built around an ESP board for wireless control and responsive movement.',
+    tags: ['ESP Board', 'IoT', 'Embedded Systems'],
     accent: 'violet',
+    image: rcCarPhoto,
   },
   {
-    title: 'Travel Companion',
-    category: 'Mobile Experience',
-    description: 'A trip planning experience that helps travelers organize itineraries and discover local places.',
-    tags: ['React', 'Node.js', 'Maps API'],
+    title: 'Automatic Plant Watering',
+    category: 'Automation',
+    description: 'An automatic watering system for plants that helps monitor and deliver water efficiently.',
+    tags: ['Sensors', 'Automation', 'ESP'],
     accent: 'coral',
+    image: wateringPhoto,
   },
   {
-    title: 'Creative Commerce',
-    category: 'E-commerce',
-    description: 'A polished storefront focused on fast browsing, clear product details, and an effortless checkout.',
-    tags: ['Next.js', 'Stripe', 'Prisma'],
+    title: 'Smart India Hackathon',
+    category: 'Hackathon',
+    description: 'Participated in the Smart India Hackathon, collaborating on a practical technology solution.',
+    tags: ['Teamwork', 'Problem Solving', 'Innovation'],
     accent: 'blue',
+    image: hackathonPhoto,
   },
 ]
 
 const skills = [
-  { name: 'React & Next.js', level: 92, icon: 'Re' },
-  { name: 'JavaScript / TypeScript', level: 88, icon: 'JS' },
-  { name: 'Node.js', level: 82, icon: 'Nd' },
-  { name: 'UI & UX Design', level: 78, icon: 'UI' },
+  { name: 'Node.js', icon: 'Nd' },
+  { name: 'JavaScript', icon: 'JS' },
+  { name: 'Python', icon: 'Py' },
+  { name: 'MongoDB', icon: 'Mo' },
+  { name: 'HTML', icon: 'Ht' },
+  { name: 'AutoCAD', levelLabel: 'Beginner', icon: 'Ac' },
 ]
 
 function ArrowIcon() {
@@ -55,7 +64,7 @@ function Layout({ children }) {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <NavLink className="brand" to="/" onClick={() => setMenuOpen(false)} aria-label="Alex Morgan home">
+        <NavLink className="brand" to="/" onClick={() => setMenuOpen(false)} aria-label="Shashvatraam G home">
           <span className="brand-mark">A</span>
           <span>Shashvatraam G</span>
         </NavLink>
@@ -76,6 +85,7 @@ function Layout({ children }) {
           <NavLink to="/about" onClick={() => setMenuOpen(false)}>About</NavLink>
           <NavLink to="/projects" onClick={() => setMenuOpen(false)}>Projects</NavLink>
           <NavLink to="/skills" onClick={() => setMenuOpen(false)}>Skills</NavLink>
+          <NavLink to="/achievements" onClick={() => setMenuOpen(false)}>Achievements</NavLink>
         </nav>
 
         <NavLink className="contact-button" to="/about#contact">Let&apos;s talk <ArrowIcon /></NavLink>
@@ -92,7 +102,7 @@ function Layout({ children }) {
         <div className="social-links">
           <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="shashvatraam@gmail.com">Email</a>
+          <a href="mailto:shashvatraam@gmail.com">Email</a>
         </div>
       </footer>
     </div>
@@ -104,11 +114,10 @@ function Home() {
     <>
       <section className="hero-section">
         <div className="hero-copy">
-          <p className="eyebrow"><span /> Available for freelance</p>
           <h1>Creating digital experiences that <em>matter.</em></h1>
           <p className="hero-lead">
-            I&apos;m Alex, a full-stack developer and digital designer focused on crafting
-            clean, accessible products with personality.
+            I&apos;m Shashvatraam, a first-year Mechanical Engineering student at Anna University
+            who enjoys building practical projects and exploring PCs and cars.
           </p>
           <div className="hero-actions">
             <NavLink className="primary-button" to="/projects">Explore my work <ArrowIcon /></NavLink>
@@ -118,16 +127,11 @@ function Home() {
 
         <div className="portrait-wrap" aria-label="Abstract portrait illustration">
           <div className="portrait-backdrop" />
-          <div className="portrait">
-            <span className="portrait-hair" />
-            <span className="portrait-face" />
-            <span className="portrait-neck" />
-            <span className="portrait-shirt" />
-          </div>
-          <div className="experience-badge">
-            <strong>5+</strong>
-            <span>Years of<br />experience</span>
-          </div>
+          <img
+            src={profilePhoto}
+            alt="Shashvatraam G"
+            className="hero-profile-photo"
+          />
         </div>
       </section>
 
@@ -151,13 +155,11 @@ function ProjectGrid({ limit }) {
       {projects.slice(0, limit).map((project, index) => (
         <article className="project-card" key={project.title}>
           <div className={`project-preview ${project.accent}`}>
-            <div className="browser-window">
-              <div className="browser-dots"><i /><i /><i /></div>
-              <div className="preview-layout">
-                <span />
-                <div><i /><i /><i /></div>
-              </div>
-            </div>
+            <img
+              src={project.image}
+              alt={project.title}
+              className="project-preview-image"
+            />
             <span className="project-number">0{index + 1}</span>
           </div>
           <p className="project-category">{project.category}</p>
@@ -181,25 +183,24 @@ function About() {
       </div>
       <div className="about-grid">
         <div className="about-portrait">
-          <div className="portrait portrait-small">
-            <span className="portrait-hair" />
-            <span className="portrait-face" />
-            <span className="portrait-neck" />
-            <span className="portrait-shirt" />
-          </div>
+          <img
+            src={profilePhoto}
+            alt="Shashvatraam G"
+            className="about-profile-photo"
+          />
         </div>
         <div className="about-copy">
           <p className="large-copy">
-            I design and build digital products that feel as good as they work.
+            I&apos;m Shashvatraam G, a curious maker and first-year Mechanical Engineering student.
           </p>
           <p>
-            Over the past five years, I&apos;ve helped startups and creative teams turn complex ideas
-            into simple, meaningful experiences. I enjoy working across the full process—from early
-            research and interface design to production-ready code.
+            I study Mechanical Engineering at Anna University and enjoy learning how practical
+            ideas become working systems. I have a strong curiosity for PCs, cars, electronics,
+            coding, and hands-on projects.
           </p>
           <p>
-            When I&apos;m away from my desk, you&apos;ll usually find me exploring new places, collecting
-            design books, or photographing interesting architecture.
+            Phone: <a href="tel:+918925243115">8925243115</a><br />
+            Email: <a href="mailto:shashvatraam@gmail.com">shashvatraam@gmail.com</a>
           </p>
           <a className="outline-button" href="/resume.txt" download>
             Download resume <DownloadIcon />
@@ -208,9 +209,9 @@ function About() {
       </div>
 
       <div className="about-stats">
-        <div><strong>5+</strong><span>Years experience</span></div>
-        <div><strong>32</strong><span>Projects delivered</span></div>
-        <div><strong>12</strong><span>Happy clients</span></div>
+        <div><strong>584</strong><span>12th score / 600</span></div>
+        <div><strong>562</strong><span>11th score / 600</span></div>
+        <div><strong>464</strong><span>10th score / 500</span></div>
       </div>
 
       <div className="contact-panel" id="contact">
@@ -218,7 +219,7 @@ function About() {
           <p className="eyebrow">Start a conversation</p>
           <h2>Have a project in mind?</h2>
         </div>
-        <a className="primary-button" href="mailto:hello@example.com">hello@example.com <ArrowIcon /></a>
+        <a className="primary-button" href="mailto:shashvatraam@gmail.com">shashvatraam@gmail.com <ArrowIcon /></a>
       </div>
     </section>
   )
@@ -249,8 +250,10 @@ function Skills() {
             <div className="skill-row" key={skill.name}>
               <span className="skill-icon">{skill.icon}</span>
               <div className="skill-detail">
-                <div><strong>{skill.name}</strong><span>{skill.level}%</span></div>
-                <div className="skill-track"><span style={{ width: `${skill.level}%` }} /></div>
+                <div>
+                  <strong>{skill.name}</strong>
+                  {skill.levelLabel && <span>{skill.levelLabel}</span>}
+                </div>
               </div>
             </div>
           ))}
@@ -258,13 +261,51 @@ function Skills() {
         <div className="toolbox">
           <p className="eyebrow">Tools &amp; technologies</p>
           <div className="tool-tags">
-            {['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js',
-              'Express', 'MongoDB', 'PostgreSQL', 'Git', 'Figma'].map((tool) => (
+            {['CSS', 'JavaScript', 'Python', 'Node.js', 'MongoDB', 'ESP', 'Git'].map((tool) => (
               <span key={tool}>{tool}</span>
             ))}
           </div>
         </div>
       </div>
+    </section>
+  )
+}
+
+function Achievements() {
+  const scores = [
+    { label: '10th Standard', score: '464', total: '500' },
+    { label: '11th Standard', score: '562', total: '600' },
+    { label: '12th Standard', score: '584', total: '600' },
+  ]
+
+  return (
+    <section className="page-section achievements-page">
+      <div className="page-heading">
+        <p className="eyebrow">Milestones</p>
+        <h1>Achievements &amp;<br /><em>recognition.</em></h1>
+      </div>
+
+      <div className="achievement-scores">
+        {scores.map((item) => (
+          <article className="achievement-card" key={item.label}>
+            <p className="eyebrow">{item.label}</p>
+            <p className="achievement-score">{item.score}<span> / {item.total}</span></p>
+          </article>
+        ))}
+      </div>
+
+      <div className="achievement-honors">
+        <h2>Honors</h2>
+        <div className="honor-list">
+          <p>Centum in Computer Science in 11th grade</p>
+          <p>Secured third place in school</p>
+          <p>Class first in Computer Science</p>
+          <p>Class first in Chemistry</p>
+          <p>Class first in Physics</p>
+        </div>
+      </div>
+
+      <p className="achievement-note">More achievements are coming...</p>
     </section>
   )
 }
@@ -278,6 +319,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="/achievements" element={<Achievements />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Layout>
